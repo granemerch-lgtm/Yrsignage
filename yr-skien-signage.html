@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yr – Skien værgraf</title>
+  <style>
+    /* Fyll hele skjermen, ingen scroll, mørk bakgrunn som matcher dark mode */
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: #10131a;   /* samme mørke tone som Yr dark mode */
+      overflow: hidden;
+    }
+
+    /* Sentrerer grafen både vertikalt og horisontalt */
+    .weather-wrap {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2vmin;         /* liten luft rundt kanten */
+      box-sizing: border-box;
+    }
+
+    /* SVG-en skalerer proporsjonalt og fyller så mye plass som mulig
+       uten å bli beskåret. Bytt 'contain' til 'cover' om du vil fylle helt. */
+    .weather-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div class="weather-wrap">
+    <!-- Grafen embes som <img> for best skalerbarhet (SVG er ikke interaktiv) -->
+    <img src="https://www.yr.no/nb/innhold/1-30795/meteogram.svg?mode=dark"
+         alt="Værvarsel Skien – Yr meteogram">
+  </div>
+
+  <script>
+    // Oppdaterer grafen automatisk hver 15. minutt så skjermen alltid viser ferskt vær.
+    setInterval(function () {
+      var img = document.querySelector('.weather-wrap img');
+      var base = 'https://www.yr.no/nb/innhold/1-30795/meteogram.svg?mode=dark';
+      img.src = base + '&t=' + Date.now();   // cache-buster
+    }, 15 * 60 * 1000);
+  </script>
+</body>
+</html>
